@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '../styles/global.css';
+import RollingText from '../components/RollingText.astro';
+import { u, stripBase } from '../lib/url';
+
+interface Props { title?: string; loader?: boolean }
+const { title = '//cntrldchaos', loader = false } = Astro.props;
+const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/', label: '//home' },
+  { href: '/audio', label: '//audio' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content="cntrldchaos: projects intersect audio visual planes to dissect the dichotomy of wavelengths unlocked upon observation." />
+    <meta property="og:title" content="//cntrldchaos" />
+    <meta property="og:image" content={u('/images/eye.png')} />
+    <link rel="icon" href={u('/images/eye.png')} />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    {loader && (
+      <div class="loader" aria-hidden="true">
+        <div class="loader-line"></div>
+        <div class="loader-bar"></div>
+        <div class="loader-mark">cntrldchaos</div>
+      </div>
+    )}
+
+    <div class="page" id="top">
+      <div class="glyph-bg" aria-hidden="true" style={`background-image:url(${u('/images/glyphs.png')})`}></div>
+
+      <header class="site-header">
+        <div class="frame header-inner">
+          <a class="logo" href={u('/')}>cntrldchaos</a>
+          <nav class="nav" aria-label="Main">
+            {nav.map((n) => (
+              <a href={u(n.href)} class:list={['nav-link', { active: path === n.href }]}>
+                <RollingText text={n.label} />
+              </a>
+            ))}
+          </nav>
+          <span class="tagline">//universally accessible</span>
+        </div>
+        <div class="frame"><div class="rule" data-line></div></div>
+      </header>
+
+      <main class="frame main">
+        <slot />
+      </main>
+
+      <footer class="frame footer">
+        <div class="rule" data-line></div>
+        <p class="footer-kicker" data-reveal>//enter the unknown</p>
+        <button class="pill" data-to-top data-reveal>
+          <RollingText text="BACK TO TOP" />
+        </button>
+      </footer>
+    </div>
+
+    <script>
+      import '../scripts/animations.js';
+    </script>
+  </body>
+</html>

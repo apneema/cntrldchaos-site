@@ -1,0 +1,14 @@
+---
+// Splits text into letters stacked twice; on hover each letter rolls up with a stagger.
+interface Props { text: string }
+const { text } = Astro.props;
+const chars = [...text];
+---
+<span class="roll" aria-label={text}>
+  {chars.map((c, i) => (
+    <span class="roll-char" style={`--i:${i}`} aria-hidden="true">
+      <span class="roll-a">{c === ' ' ? ' ' : c}</span>
+      <span class="roll-b">{c === ' ' ? ' ' : c}</span>
+    </span>
+  ))}
+</span>

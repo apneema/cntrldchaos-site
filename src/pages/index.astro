@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import RollingText from '../components/RollingText.astro';
+import { u } from '../lib/url';
+
+const projects = ['//perpetual study', '//wavelengths dissected', '//néant vivant'];
+// widths match the live Framer layout at 1920px (shown as vw so they scale)
+const icons = [
+  { src: u('/images/icon-1.png'), w: 67, h: 178, vw: 4.8 },
+  { src: u('/images/icon-2.png'), w: 50, h: 83, vw: 5.9 },
+  { src: u('/images/icon-3.png'), w: 71, h: 151, vw: 5.3 },
+];
+---
+<Base loader>
+  <section class="hero">
+    <ul class="projects">
+      {projects.map((p) => <li data-reveal>{p}</li>)}
+    </ul>
+    <img class="hero-eye" src={u('/images/eye.png')} alt="" width="172" height="172" data-reveal />
+  </section>
+
+  <div class="rule" data-line></div>
+
+  <h1 class="wordmark" data-wordmark>cntrldchaos</h1>
+
+  <div class="rule" data-line></div>
+
+  <section class="eye-section">
+    <img class="eye" src={u('/images/eye.png')} alt="cntrldchaos eye emblem" width="673" height="673" data-parallax />
+  </section>
+
+  <div class="rule" data-line></div>
+
+  <section class="about">
+    <p class="blurb" data-reveal>
+      projects intersect audio visual planes to dissect the dichotomy of wavelengths unlocked upon observation
+    </p>
+    <a class="pill" href={u('/audio')} data-reveal><RollingText text="SEE WORKS" /></a>
+  </section>
+
+  <section class="icons" aria-hidden="true">
+    {icons.map((i) => <img src={i.src} alt="" width={i.w} height={i.h} style={`width:max(${i.vw}vw, ${Math.round(i.w*0.9)}px)`} data-reveal />)}
+  </section>
+</Base>
