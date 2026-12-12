@@ -94,9 +94,7 @@ if (loader && !reduced) {
       lenis?.start();
     },
   })
-    .to('.loader-line', { scaleX: 1, duration: 0.9 })
-    .to('.loader-bar', { x: '100%', duration: 1.1, ease: 'power2.inOut' }, 0.2)
-    .fromTo('.loader-mark', { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 1, ease: 'power3.out' }, 0.7)
+    .fromTo('.loader-mark', { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
     .to('.loader-mark', { y: -60, opacity: 0, duration: 0.6, ease: 'power2.in' }, '+=0.25')
     .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'power4.inOut' }, '-=0.2')
     .add(scrollAnimations, '-=0.45');

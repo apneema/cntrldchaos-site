@@ -1,5 +1,8 @@
 ---
 import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
 import '../styles/global.css';
 import RollingText from '../components/RollingText.astro';
 import { u, stripBase } from '../lib/url';
@@ -10,6 +13,7 @@ const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
 const nav = [
   { href: '/', label: '//home' },
   { href: '/audio', label: '//audio' },
+  { href: '/about', label: '//about' },
 ];
 ---
 <!doctype html>
@@ -27,8 +31,6 @@ const nav = [
   <body>
     {loader && (
       <div class="loader" aria-hidden="true">
-        <div class="loader-line"></div>
-        <div class="loader-bar"></div>
         <div class="loader-mark">cntrldchaos</div>
       </div>
     )}

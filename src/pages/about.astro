@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import RollingText from '../components/RollingText.astro';
+import { u } from '../lib/url';
+
+// Edit the bio and links here.
+const bio = [
+  'projects intersect audio visual planes to dissect the dichotomy of wavelengths unlocked upon observation.',
+  'Placeholder: a few lines on who cntrldchaos is, the sound (hypnotic techno), and where you play.',
+];
+const links = [
+  { label: 'soundcloud', href: 'https://soundcloud.com/cntrldchaos' },
+];
+---
+<Base title="//cntrldchaos · about">
+  <section class="about-page">
+    <h2 class="audio-heading" data-reveal>//about</h2>
+    <div class="rule" data-line></div>
+
+    <div class="about-grid">
+      <div class="about-bio">
+        {bio.map((p) => <p data-reveal>{p}</p>)}
+      </div>
+      <img class="about-eye" src={u('/images/eye.png')} alt="" width="320" height="320" data-reveal />
+    </div>
+
+    <div class="rule" data-line></div>
+    <ul class="about-links">
+      {links.map((l) => (
+        <li data-reveal>
+          <a class="pill" href={l.href} target="_blank" rel="noopener"><RollingText text={l.label.toUpperCase()} /></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
