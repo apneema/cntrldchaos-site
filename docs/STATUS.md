@@ -4,7 +4,7 @@ Last checked: 2026-12-22
 
 ## Decisions
 
-- Wordmark: Archivo Condensed Black. Nav and UI: Space Mono. Body: Inter.
+- Wordmark: CNTRL Locked, an original typeface drawn for this site (`src/fonts/`), set in lowercase. Nav and UI: Space Mono. Body: Inter.
 - One SoundCloud widget drives the whole tracklist, so only one track plays at a time.
 - The intro plays on every home page load: eye logo, then wordmark, then the rest of the site.
 - `www` is the main address; the bare domain redirects to it.

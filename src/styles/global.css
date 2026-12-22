@@ -1,4 +1,7 @@
+@font-face { font-family: 'CNTRL Locked'; src: url('../fonts/CNTRL-Locked.woff2') format('woff2'); font-display: swap; }
+
 :root {
+  --wordmark: 'CNTRL Locked';
   --bg: #000;
   --fg: #fff;
   --muted: #bababa;
@@ -98,10 +101,8 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 .hero-eye { width: clamp(70px, 9vw, 172px); }
 
 .wordmark {
-  font-family: var(--display);
-  font-weight: 900;
-  font-stretch: 62%;
-  letter-spacing: -0.02em;
+  font-family: var(--wordmark), var(--display);
+  font-weight: 400;
   line-height: 0.8;
   white-space: nowrap;
   padding-block: clamp(18px, 2.4vw, 46px) clamp(26px, 3vw, 60px);
