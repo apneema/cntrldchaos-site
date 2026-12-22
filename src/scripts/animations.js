@@ -36,6 +36,19 @@ document.querySelectorAll('[data-to-top]').forEach((b) =>
   b.addEventListener('click', () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' })))
 );
 
+/* ---------- wordmark: split into letters that rise in ---------- */
+function wordmarkIn() {
+  const mark = document.querySelector('[data-wordmark]');
+  if (!mark) return null;
+  mark.setAttribute('aria-label', mark.textContent);
+  mark.innerHTML = [...mark.textContent]
+    .map((c) => `<span style="display:inline-block" aria-hidden="true">${c}</span>`)
+    .join('');
+  return gsap.fromTo(mark.children,
+    { yPercent: 40, opacity: 0 },
+    { yPercent: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.035 });
+}
+
 /* ---------- scroll animations ---------- */
 function scrollAnimations() {
   if (reduced) {
@@ -59,20 +72,6 @@ function scrollAnimations() {
     })
   );
 
-  // wordmark: letters rise in when scrolled into view
-  const mark = document.querySelector('[data-wordmark]');
-  if (mark && !mark.dataset.split) {
-    mark.dataset.split = '1';
-    mark.setAttribute('aria-label', mark.textContent);
-    mark.innerHTML = [...mark.textContent]
-      .map((c) => `<span style="display:inline-block" aria-hidden="true">${c}</span>`)
-      .join('');
-    gsap.from(mark.children, {
-      yPercent: 60, opacity: 0, duration: 1, ease: 'power4.out', stagger: 0.035,
-      scrollTrigger: { trigger: mark, start: 'top 90%', once: true },
-    });
-  }
-
   // eye emblem: slow parallax + slight rotation while scrolling
   document.querySelectorAll('[data-parallax]').forEach((img) =>
     gsap.fromTo(img, { yPercent: 12, rotate: -4 }, {
@@ -82,22 +81,29 @@ function scrollAnimations() {
   );
 }
 
-/* ---------- intro loader (plays on every home page load) ---------- */
+/* ---------- intro (every home page load): logo in, logo out, wordmark, rest of site ---------- */
 const loader = document.querySelector('.loader');
 
-if (loader && !reduced) {
+async function intro() {
+  const logo = loader.querySelector('.loader-mark');
+  const rest = ['.glyph-bg', '.site-header', '.eye-section'];
   lenis?.stop();
-  gsap.timeline({
-    defaults: { ease: 'power3.inOut' },
-    onComplete: () => {
-      loader.classList.add('done');
-      lenis?.start();
-    },
-  })
-    .fromTo('.loader-mark', { opacity: 0, scale: 0.6, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0.2)
-    .to('.loader-mark', { y: -60, opacity: 0, duration: 0.6, ease: 'power2.in' }, '+=0.25')
-    .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'power4.inOut' }, '-=0.2')
-    .add(scrollAnimations, '-=0.45');
+  gsap.set(rest, { opacity: 0 });
+  // wait for the logo so it never pops in half-loaded, but don't hold the site up for it
+  await Promise.race([logo.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+
+  gsap.timeline({ id: 'intro' })
+    .fromTo(logo, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.15)
+    .to(logo, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, '+=0.35')
+    .set(loader, { display: 'none' })
+    .add(wordmarkIn())
+    .add('rest', '-=0.75')
+    .add(() => { scrollAnimations(); lenis?.start(); }, 'rest')
+    .to(rest, { opacity: 1, duration: 1.1, ease: 'power2.out', clearProps: 'opacity' }, 'rest');
+}
+
+if (loader && !reduced) {
+  intro();
 } else {
   loader?.classList.add('done');
   scrollAnimations();

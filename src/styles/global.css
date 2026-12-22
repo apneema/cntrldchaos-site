@@ -199,12 +199,8 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 .loader-mark {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font: 900 clamp(64px, 12vw, 220px) / 1 var(--display);
-  font-stretch: 62%;
-  letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.35);
+  margin: auto;
+  width: clamp(200px, 26vw, 460px);
   opacity: 0;
 }
 .loader.done { display: none; }

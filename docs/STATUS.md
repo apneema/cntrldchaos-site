@@ -6,7 +6,7 @@ Last checked: 2026-12-22
 
 - Wordmark: Archivo Condensed Black. Nav and UI: Space Mono. Body: Inter.
 - One SoundCloud widget drives the whole tracklist, so only one track plays at a time.
-- The intro loader plays on every home page load.
+- The intro plays on every home page load: eye logo, then wordmark, then the rest of the site.
 - `www` is the main address; the bare domain redirects to it.
 - DNS is managed at Squarespace. HTTPS is enforced in GitHub Pages.
 - Original background art is `artwork/glyphs.png`; the site serves compressed copies from `public/images/`.
