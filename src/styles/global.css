@@ -1,15 +1,13 @@
-@font-face { font-family: 'CNTRL Locked'; src: url('../fonts/CNTRL-Locked.woff2') format('woff2'); font-display: swap; }
+/* original typeface drawn for the wordmark */
+@font-face { font-family: 'CNTRL Bias'; src: url('../fonts/CNTRL-Bias.woff2') format('woff2'); font-display: swap; }
 
 :root {
-  --wordmark: 'CNTRL Locked';
   --bg: #000;
   --fg: #fff;
   --muted: #bababa;
   --rule: rgba(187, 187, 187, 0.2);
   --side: clamp(14px, 11vw, 220px);
-  --font: 'Inter Variable', 'Inter', system-ui, sans-serif;
-  --display: 'Archivo Variable', 'Archivo', 'Inter Variable', sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
+  --font: 'Space Mono', ui-monospace, monospace; /* the whole site; only 400 and 700 exist */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -58,7 +56,6 @@ h1, h2, p { margin: 0; }
   align-items: center;
   height: 58px;
   font-size: 13px;
-  font-family: var(--mono);
 }
 .site-header .frame:first-child { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(6px); }
 .logo { font-weight: 700; font-size: 15px; }
@@ -92,16 +89,15 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   padding-block: clamp(28px, 4vw, 56px);
 }
 .projects li {
-  font-family: var(--display);
   font-size: clamp(26px, 3.3vw, 64px);
   line-height: 1.02;
-  letter-spacing: -0.02em;
-  font-weight: 400;
+  letter-spacing: -0.05em;
+  font-weight: 700;
 }
 .hero-eye { width: clamp(70px, 9vw, 172px); }
 
 .wordmark {
-  font-family: var(--wordmark), var(--display);
+  font-family: 'CNTRL Bias', var(--font);
   font-weight: 400;
   line-height: 0.8;
   white-space: nowrap;
@@ -118,7 +114,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 
 .pill {
   display: inline-block;
-  font: 700 clamp(13px, 1vw, 16px) / 1 var(--mono);
+  font: 700 clamp(13px, 1vw, 16px) / 1 var(--font);
   color: var(--fg);
   background: transparent;
   border: 1.5px solid var(--fg);
@@ -141,7 +137,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 
 /* ---------- audio ---------- */
 .audio-section { padding-block: clamp(36px, 5vw, 80px) 0; }
-.audio-heading { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.02em; margin-bottom: 18px; }
+.audio-heading { font-weight: 700; font-size: clamp(22px, 2.2vw, 40px); letter-spacing: -0.05em; margin-bottom: 18px; }
 .tracklist { list-style: none; margin: 0 0 8px; padding: 0; counter-reset: none; }
 .trk {
   display: grid;
@@ -157,7 +153,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 :where(.trk) :where(button) { all: unset; cursor: pointer; }
 .trk-play { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid transparent; border-radius: 999px; transition: border-color 0.25s; }
 .trk-play:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
-.trk-num { font: 400 14px var(--mono); color: var(--muted); transition: opacity 0.2s; }
+.trk-num { font: 400 14px var(--font); color: var(--muted); transition: opacity 0.2s; }
 .trk-icon {
   position: absolute; inset: 0; margin: auto; width: 11px; height: 12px;
   background: var(--fg); clip-path: polygon(0 0, 100% 50%, 0 100%);
@@ -168,10 +164,10 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 .trk:hover .trk-play, .trk.is-active .trk-play { border-color: var(--fg); }
 .trk.is-playing .trk-icon { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); transform: none; width: 10px; }
 .trk-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-width: 0; }
-.trk-name { font: 500 clamp(18px, 1.9vw, 32px) / 1.15 var(--display); letter-spacing: -0.01em; }
-.trk-artist { font: 400 clamp(13px, 0.9vw, 16px) var(--mono); color: #d0d0d0; }
-.trk-time { font: 400 clamp(13px, 0.9vw, 16px) var(--mono); color: #d0d0d0; white-space: nowrap; }
-.trk-out { justify-self: end; font: 400 20px var(--mono); color: #d0d0d0; padding: 6px; transition: color 0.2s; }
+.trk-name { font: 700 clamp(18px, 1.9vw, 32px) / 1.15 var(--font); letter-spacing: -0.05em; }
+.trk-artist { font: 400 clamp(13px, 0.9vw, 16px) var(--font); color: #d0d0d0; }
+.trk-time { font: 400 clamp(13px, 0.9vw, 16px) var(--font); color: #d0d0d0; white-space: nowrap; }
+.trk-out { justify-self: end; font: 400 20px var(--font); color: #d0d0d0; padding: 6px; transition: color 0.2s; }
 .trk-out:hover, .trk-out:focus-visible { color: var(--fg); }
 .trk-bar {
   grid-column: 2 / -1; display: flex; align-items: center; cursor: pointer;
@@ -187,7 +183,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 
 /* ---------- footer ---------- */
 .footer { text-align: center; padding-bottom: 80px; }
-.footer-kicker { font-family: var(--mono); font-size: 12px; font-weight: 400; padding: 70px 0 16px; }
+.footer-kicker { font-size: 12px; font-weight: 400; padding: 70px 0 16px; }
 
 /* ---------- loader ---------- */
 .loader {
@@ -201,8 +197,12 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   position: absolute;
   inset: 0;
   margin: auto;
-  width: clamp(200px, 26vw, 460px);
+  width: min(clamp(340px, 44vw, 720px), 88vh, 94vw);
+  height: auto;
   opacity: 0;
+  /* the starfield ends at the image's square edge, so fade it out in a circle */
+  -webkit-mask-image: radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.55) 88%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 74%, rgb(0 0 0 / 0.55) 88%, transparent 100%);
 }
 .loader.done { display: none; }
 
@@ -216,6 +216,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   .trk-time { font-size: 11px; }
   .header-inner { grid-template-columns: 1fr auto; row-gap: 2px; height: auto; padding-block: 10px; }
   .tagline { display: none; }
+  .projects li { font-size: min(26px, 6.2vw); } /* keeps each line on one row */
   .hero-eye { display: none; }
 }
 
