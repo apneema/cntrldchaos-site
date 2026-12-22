@@ -7,14 +7,14 @@ export const sections = [
     tracks: [
       { title: 'cntrldchaos · mourning wind', url: 'https://soundcloud.com/cntrldchaos/mourning_wind?si=365e9a2951c54c269a39949c3652c45f&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing' },
       { title: 'cntrldchaos · syndicate rebellion // part 1 & 2', url: 'https://soundcloud.com/cntrldchaos/syndicate-rebellion' },
-      { title: 'vilousas · concentrate', url: 'https://soundcloud.com/vilousas/concentrate' },
+      { title: 'dreez · the calling', url: 'https://soundcloud.com/dreez_cc/the-calling_master_02' },
     ],
   },
   {
     heading: '//live mixes',
     tracks: [
       { title: 'cntrldchaos · dystopian diary // live mix', url: 'https://soundcloud.com/cntrldchaos/sound-assault-live-mix' },
-      { title: 'cntrldchaos · peak time techno // live mix', url: 'https://soundcloud.com/cntrldchaos/peak-time-techno-live-mix' },
+      { title: 'cntrldchaos · dark groove techno mix 001', url: 'https://soundcloud.com/cntrldchaos/dark-groove-techno-mix-001' },
       { title: 'cntrldchaos · new year journey // live mix', url: 'https://soundcloud.com/cntrldchaos/2026-01a' },
     ],
   },
