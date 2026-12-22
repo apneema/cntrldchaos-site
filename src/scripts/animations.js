@@ -29,7 +29,6 @@ if (!reduced) {
   lenis = new Lenis({ duration: 1.15, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
 }
 
 document.querySelectorAll('[data-to-top]').forEach((b) =>
@@ -45,14 +44,14 @@ function wordmarkIn() {
     .map((c) => `<span style="display:inline-block" aria-hidden="true">${c}</span>`)
     .join('');
   return gsap.fromTo(mark.children,
-    { yPercent: 40, opacity: 0 },
+    { yPercent: reduced ? 0 : 40, opacity: 0 },
     { yPercent: 0, opacity: 1, duration: 1.1, ease: 'power3.out', stagger: 0.035 });
 }
 
 /* ---------- scroll animations ---------- */
 function scrollAnimations() {
   if (reduced) {
-    gsap.set('[data-reveal]', { opacity: 1 });
+    gsap.to('[data-reveal]', { opacity: 1, duration: 0.9, ease: 'power2.out' });
     return;
   }
 
@@ -81,8 +80,16 @@ function scrollAnimations() {
   );
 }
 
-/* ---------- intro (every home page load): logo in, logo out, wordmark, rest of site ---------- */
+/* ---------- intro (every home page load): logo in, logo out, wordmark, rest of site ----------
+   With reduced motion it still plays, as fades only (no scaling or sliding). */
 const loader = document.querySelector('.loader');
+
+// Lag smoothing stays on during the intro so a slow phone can't skip it; Lenis needs it off after.
+function startScroll() {
+  if (!lenis) return;
+  gsap.ticker.lagSmoothing(0);
+  lenis.start();
+}
 
 async function intro() {
   const logo = loader.querySelector('.loader-mark');
@@ -92,19 +99,24 @@ async function intro() {
   // wait for the logo so it never pops in half-loaded, but don't hold the site up for it
   await Promise.race([logo.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
 
+  // opened in a background tab: hold the intro until someone is looking
+  if (document.hidden) {
+    await new Promise((r) => document.addEventListener('visibilitychange', r, { once: true }));
+  }
+
   gsap.timeline({ id: 'intro' })
-    .fromTo(logo, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.15)
+    .fromTo(logo, { opacity: 0, scale: reduced ? 1 : 0.94 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.15)
     .to(logo, { opacity: 0, duration: 0.6, ease: 'power2.inOut' }, '+=0.35')
     .set(loader, { display: 'none' })
     .add(wordmarkIn())
     .add('rest', '-=0.75')
-    .add(() => { scrollAnimations(); lenis?.start(); }, 'rest')
+    .add(() => { scrollAnimations(); startScroll(); }, 'rest')
     .to(rest, { opacity: 1, duration: 1.1, ease: 'power2.out', clearProps: 'opacity' }, 'rest');
 }
 
-if (loader && !reduced) {
+if (loader) {
   intro();
 } else {
-  loader?.classList.add('done');
   scrollAnimations();
+  startScroll();
 }
