@@ -10,6 +10,10 @@ import { u, stripBase } from '../lib/url';
 interface Props { title?: string; loader?: boolean; solid?: boolean; narrow?: boolean }
 const { title = '//cntrldchaos', loader = false, solid = false, narrow = false } = Astro.props;
 const path = stripBase(Astro.url.pathname).replace(/\/$/, '') || '/';
+const pageUrl = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL(u('/images/share.jpg'), Astro.site);
+// AVIF first; browsers without image-set() type support use the WebP line
+const glyphs = `background-image:url(${u('/images/glyphs.webp')});background-image:image-set(url(${u('/images/glyphs.avif')}) type('image/avif'),url(${u('/images/glyphs.webp')}) type('image/webp'))`;
 const nav = [
   { href: '/', label: '//home' },
   { href: '/audio', label: '//audio' },
@@ -23,8 +27,16 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content="cntrldchaos: projects intersect audio visual planes to dissect the dichotomy of wavelengths unlocked upon observation." />
-    <meta property="og:title" content="//cntrldchaos" />
-    <meta property="og:image" content={u('/images/eye.png')} />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="projects intersect audio visual planes to dissect the dichotomy of wavelengths unlocked upon observation" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="cntrldchaos eye emblem over glyph artwork" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={u('/images/eye.png')} />
     <meta name="theme-color" content="#000000" />
   </head>
@@ -36,7 +48,7 @@ const nav = [
     )}
 
     <div class:list={['page', { solid, narrow }]} id="top">
-      <div class="glyph-bg" aria-hidden="true" style={`background-image:url(${u('/images/glyphs.png')})`}></div>
+      <div class="glyph-bg" aria-hidden="true" style={glyphs}></div>
 
       <header class="site-header">
         <div class="frame header-inner">
