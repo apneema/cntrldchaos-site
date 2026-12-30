@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
-/* ---------- fit the giant wordmark to the column width ---------- */
+/* ---------- size the wordmark to a share of the column width (--fit) ---------- */
 function fitWordmark() {
   const el = document.querySelector('[data-wordmark]');
   if (!el) return;
@@ -17,7 +17,8 @@ function fitWordmark() {
   el.style.width = 'max-content';
   const textW = el.getBoundingClientRect().width;
   el.style.width = '';
-  el.style.fontSize = `${(100 * avail) / textW * 0.98}px`;
+  const fit = parseFloat(getComputedStyle(el).getPropertyValue('--fit')) || 0.98;
+  el.style.fontSize = `${(100 * avail) / textW * fit}px`;
 }
 fitWordmark();
 document.fonts?.ready.then(fitWordmark);

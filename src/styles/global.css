@@ -89,14 +89,15 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   padding-block: clamp(28px, 4vw, 56px);
 }
 .projects li {
-  font-size: clamp(26px, 3.3vw, 64px);
-  line-height: 1.02;
+  font-size: clamp(18px, 1.5vw, 30px);
+  line-height: 1.2;
   letter-spacing: -0.05em;
   font-weight: 700;
 }
 .hero-eye { width: clamp(70px, 9vw, 172px); }
 
 .wordmark {
+  --fit: 0.7; /* share of the column width it fills; read by fitWordmark() */
   font-family: 'CNTRL Bias', var(--font);
   font-weight: 400;
   line-height: 0.8;
@@ -221,7 +222,8 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   .trk-time { font-size: 11px; }
   .header-inner { grid-template-columns: 1fr auto; row-gap: 2px; height: auto; padding-block: 10px; }
   .tagline { display: none; }
-  .projects li { font-size: min(18px, 4.6vw); line-height: 1.2; }
+  .projects li { font-size: min(18px, 4.6vw); }
+  .wordmark { --fit: 0.98; }
   .hero-eye { display: none; }
 }
 
