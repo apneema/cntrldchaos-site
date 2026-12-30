@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import RollingText from '../components/RollingText.astro';
 import { u } from '../lib/url';
 
-const projects = ['//perpetual study', '//wavelengths dissected', '//néant vivant'];
 // widths match the live Framer layout at 1920px (shown as vw so they scale)
 const icons = [
   { src: u('/images/icon-1.png'), w: 67, h: 178, vw: 4.8 },
@@ -13,9 +12,7 @@ const icons = [
 ---
 <Base loader>
   <section class="hero">
-    <ul class="projects">
-      {projects.map((p) => <li data-reveal>{p}</li>)}
-    </ul>
+    <p class="hero-line" lang="fr" data-reveal>//néant vivant</p>
     <img class="hero-eye" src={u('/images/eye.png')} alt="" width="172" height="172" data-reveal />
   </section>
 
