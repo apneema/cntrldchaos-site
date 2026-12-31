@@ -112,7 +112,11 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
 .eye { width: min(1000px, 92%); background: radial-gradient(closest-side, rgb(0 0 0 / 0.9) 50%, transparent 100%); }
 
 .about { padding-block: clamp(28px, 4vw, 60px); }
-.blurb { color: var(--muted); max-width: 38ch; font-size: clamp(13px, 1vw, 17px); line-height: 1.4; margin-bottom: 24px; }
+.blurb { --step: 3ch; color: var(--muted); font-size: clamp(13px, 1vw, 17px); line-height: 1.6; margin-bottom: 24px; }
+/* three lines, each stepped in a little further */
+.blurb span { display: block; white-space: nowrap; }
+.blurb span:nth-child(2) { padding-left: var(--step); }
+.blurb span:nth-child(3) { padding-left: calc(2 * var(--step)); }
 
 .pill {
   display: inline-block;
@@ -223,6 +227,7 @@ a:hover .roll-b, button:hover .roll-b, a:focus-visible .roll-b { transform: tran
   .header-inner { grid-template-columns: 1fr auto; row-gap: 2px; height: auto; padding-block: 10px; }
   .tagline { display: none; }
   .hero-line { font-size: min(18px, 4.6vw); }
+  .blurb { --step: 1.5ch; font-size: min(13px, 3.3vw); }
   .wordmark { --fit: 0.98; }
   .hero-eye { display: none; }
 }
